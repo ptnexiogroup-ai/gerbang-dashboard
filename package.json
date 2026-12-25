@@ -1,0 +1,8 @@
+{
+  "name": "gerbang-dashboard",
+  "version": "1.0.0",
+  "description": "Gerbang Dashboard",
+  "scripts": {
+    "start": "echo 'Deployable to Vercel'"
+  }
+}

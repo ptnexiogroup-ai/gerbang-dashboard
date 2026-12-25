@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplikasi Gerbang</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <h1>Gerbang</h1>
+  <div id="status" class="status closed">Gerbang Tertutup</div>
+  <div id="door" class="door">
+    <div id="doorPanel" class="door-panel"></div>
+  </div>
+  <div class="controls">
+    <button id="btnOpen" class="btn">BUKA</button>
+    <button id="btnClose" class="btn">TUTUP</button>
+  </div>
+  <section class="settings">
+    <label for="apiEndpoint">Endpoint API</label>
+    <input type="text" id="apiEndpoint" placeholder="http://192.168.1.5:8080">
+    <label for="autoClose">Auto-tutup (detik, 0=mati)</label>
+    <input type="number" id="autoClose" min="0" placeholder="0">
+  </section>
+</main>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+<script src="script.js"></script>
+
+
+</body>
+</html>
